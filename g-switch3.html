@@ -1,0 +1,43 @@
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  #ruffle-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000;
+    overflow: hidden;
+  }
+</style>
+
+<div id="ruffle-container"></div>
+
+<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const ruffle = window.RufflePlayer.newest();
+    const player = ruffle.createPlayer();
+    const container = document.getElementById("ruffle-container");
+
+    player.style.width = "100%";
+    player.style.height = "100%";
+    player.style.display = "block";
+    player.style.overflow = "hidden";
+
+    container.appendChild(player);
+    player.load({ url: "https://g-switch3swf.vrdocoolrobloxian.workers.dev/g-switch3.swf" });
+  });
+</script>
